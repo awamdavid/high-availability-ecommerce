@@ -28,3 +28,23 @@ output "app_security_group_id" {
 output "database_security_group_id" {
   value = aws_security_group.database.id
 }
+output "load_balancer_dns" {
+  description = "Public DNS address of the application load balancer"
+  value       = aws_lb.main.dns_name
+}
+
+output "database_endpoint" {
+  description = "PostgreSQL database endpoint"
+  value       = aws_db_instance.main.endpoint
+  sensitive   = true
+}
+
+output "s3_bucket_name" {
+  description = "Application storage bucket"
+  value       = aws_s3_bucket.main.bucket
+}
+
+output "autoscaling_group_name" {
+  description = "Application Auto Scaling Group"
+  value       = aws_autoscaling_group.app.name
+}
